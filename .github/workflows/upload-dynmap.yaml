@@ -37,13 +37,14 @@ jobs:
       #
       # Actually run the action
       - name: SFTP upload
-        uses: Dylan700/sftp-upload-action@d751f7ba2b7c9b18ed91a0ff6266566f4541dfbb
+        uses: eiserv/easySFTP@v3
         with:
-          server: ${{secrets.SFTP_SERVER}}
+          host: ${{secrets.SFTP_SERVER}}
           username: ${{secrets.SFTP_USERNAME}}
           password: ${{secrets.SFTP_PASSWORD}}
           port: 2022
-          uploads: |
-            ./dynmap => ./dynmap
-          ignore: |
+          host-key: ${{secrets.SFTP_HOST_KEY}}
+          source: ./dynmap
+          target: ./dynmap
+          exclude: |
             README.md
